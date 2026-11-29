@@ -375,3 +375,7 @@ body:has(.local-finder) main .enrich-hero {background:#083d50;color:#fff}
 body:has(.local-finder) main .enrich-hero h1, body:has(.local-finder) main .enrich-hero .portal-stats span {color:#fff}
 body:has(.local-finder) main .enrich-hero figure figcaption {color:#fff;background:#083d50}
 body:has(.local-finder) main .enrich-hero figure figcaption a {color:#fff;text-decoration:underline}
+
+body:has(.local-finder) main .enrich-hero figure {min-height:0;background:#083d50}
+body:has(.local-finder) main .enrich-hero figure img {position:static}
+body:has(.local-finder) main .enrich-hero .hero-copy {padding:clamp(.25rem,1.5vw,1.2rem)}
