@@ -3,6 +3,7 @@
 import json,re,html,hashlib
 from urllib.parse import quote
 from pathlib import Path
+from guide_photos import with_guide_photo
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 ROOT=Path(__file__).resolve().parent.parent
@@ -12,7 +13,7 @@ def read(name,default=None):
  return json.loads(p.read_text(encoding='utf-8')) if p.exists() else default
 def esc(v):return html.escape(str(v or ''),quote=True)
 def write(href,content):
- p=ROOT/(href.strip('/')+'/index.html' if href!='/' else 'index.html');p.parent.mkdir(parents=True,exist_ok=True);p.write_text(content,encoding='utf-8',newline='\n')
+ p=ROOT/(href.strip('/')+'/index.html' if href!='/' else 'index.html');p.parent.mkdir(parents=True,exist_ok=True);p.write_text(with_guide_photo(href, content),encoding='utf-8',newline='\n')
 def part(name):return (ROOT/'parts'/f'{name}.html').read_text(encoding='utf-8').strip()
 def marker(name):return f'<!-- PART:{name}:START -->{part(name)}<!-- PART:{name}:END -->'
 NAV=[('/guide/','手続き・暮らし'),('/discover/','御前崎を知る'),('/places/','施設を探す'),('/questions/','質問から探す'),('/checklists/','チェックリスト'),('/updates/','最新の案内')]
@@ -168,7 +169,7 @@ def main():
   ('/life/start-living/garbage-sorting-calendar/','地区別ごみカレンダー'),
   ('/life/start-living/bulky-garbage-dropoff/','粗大ごみの持ち込み'),
   ('/life/start-living/public-transit/','オンモビの予約・運賃'),
-  ('/life/play-out/visit-library/','図書館アスパルの開館日'),
+  ('/discover/tea-and-farm-products/','図書館アスパルの開館日'),
   ('/life/family-grow/child-allowance/','児童手当の申請'),
   ('/life/education/after-school-club/','学童の申込み'),
   ('/life/start-living/moving-address-change/','引っ越しの住所変更'),
