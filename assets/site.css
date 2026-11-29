@@ -369,3 +369,9 @@ main :where(a,button,input,summary):focus-visible {outline:3px solid #186a99;out
 @media (prefers-reduced-motion:reduce) {
   .local-finder *, .finder-card::before {transition:none}
 }
+
+/* This cover uses the town's light lettering on a dark field. */
+body:has(.local-finder) main .enrich-hero {background:#083d50;color:#fff}
+body:has(.local-finder) main .enrich-hero h1, body:has(.local-finder) main .enrich-hero .portal-stats span {color:#fff}
+body:has(.local-finder) main .enrich-hero figure figcaption {color:#fff;background:#083d50}
+body:has(.local-finder) main .enrich-hero figure figcaption a {color:#fff;text-decoration:underline}
