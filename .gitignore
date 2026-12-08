@@ -8,3 +8,5 @@ scratchpad/
 _staging/
 __pycache__/
 *.pyc
+
+.indexnow-state/

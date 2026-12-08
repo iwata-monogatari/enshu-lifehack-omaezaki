@@ -1,0 +1,53 @@
+name: IndexNow notify (Bing / Copilot)
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 20 * * *' # 05:23 JST daily, catches manual deploys
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every sitemap URL'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      INDEXNOW_HOST: omaezaki.enshu-lifehack.com
+      INDEXNOW_KEY: 7430bafe7f0fdd972c024ae727717696
+      INDEXNOW_ALL: ${{ inputs.all && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/indexnow
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Restore last sitemap snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-state
+          key: indexnow-state-${{ github.run_id }}
+          restore-keys: indexnow-state-
+      - name: Wait for the site deploy
+        if: github.event_name == 'push'
+        run: sleep 240
+      - name: Submit new and updated URLs
+        run: node .github/indexnow/indexnow.mjs
+      - name: Save sitemap snapshot
+        if: always() && hashFiles('.indexnow-state/state.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .indexnow-state
+          key: indexnow-state-${{ github.run_id }}
