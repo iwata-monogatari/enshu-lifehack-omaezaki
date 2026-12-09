@@ -129,11 +129,15 @@ def read_page(cfg, rel):
 
 
 def short_title(cfg, title):
-    for sep in (" | ", "｜", " - ", " – ", "|"):
-        for name in [cfg["site_name"]] + cfg.get("title_suffixes", []):
-            if title.endswith(sep + name):
-                return title[: -len(sep + name)].strip()
-    return title
+    """題名の末尾に付いたサイト名の部分を外す。"""
+    names = [cfg["site_name"]] + cfg.get("title_suffixes", [])
+    parts = re.split(r"\s*[|｜]\s*|\s+[-–—]\s+", title)
+    while len(parts) > 1 and any(n in parts[-1] for n in names):
+        parts.pop()
+    if len(parts) > 1 and any(parts[0].strip() == n for n in names):
+        parts.pop(0)
+    out = "｜".join(x.strip() for x in parts if x.strip())
+    return out or title
 
 
 def find_breadcrumb(cfg, page):
@@ -294,7 +298,7 @@ def cmd_jsonld(cfg, check=False):
 
 
 def cmd_llms(cfg, check=False):
-    per_section = cfg.get("llms_per_section", 40)
+    per_section = cfg.get("llms_per_section", 60)
     total_cap = cfg.get("llms_max", 400)
     pages = [p for p in (read_page(cfg, r) for r in iter_pages(cfg)) if p]
     home = next((p for p in pages if p["is_home"]), None)
@@ -320,29 +324,51 @@ def cmd_llms(cfg, check=False):
     sections = {}
     for seg, items in top.items():
         if seg and len(items) > per_section:
+            sub = {}
             for p in items:
                 parts = p["rel"].split("/")
-                key = seg + "/" + parts[1] if len(parts) > 2 else seg
-                sections.setdefault(key, []).append(p)
+                sub.setdefault(parts[1] if len(parts) > 2 else "", []).append(p)
+            for k, v in sub.items():
+                # 2ページ以上ある下位区分だけを独立させ、残りは親の区分に置く
+                key = seg + "/" + k if k and len(v) > 1 else seg
+                sections.setdefault(key, []).extend(v)
         else:
             sections[seg] = items
     labels = cfg.get("llms_sections", {})
-    order = [s for s in labels if s in sections] + sorted(s for s in sections if s not in labels)
+    # 1ページしかない区分は「主なページ」にまとめる
+    singles = [k for k, v in sections.items() if len(v) == 1 and k not in labels]
+    main_pages = [sections.pop(k)[0] for k in sorted(singles)]
+    main_pages += sections.pop("", [])
+    # どのページにも同じ説明文が入っている場合は、説明文を載せない
+    seen_desc = {}
+    for p in pages:
+        seen_desc[p["description"]] = seen_desc.get(p["description"], 0) + 1
+
+    def entry(p):
+        line = "- [%s](%s)" % (short_title(cfg, p["title"]).replace("[", "(").replace("]", ")"), p["url"])
+        if p["description"] and seen_desc[p["description"]] == 1 and p["description"] != desc:
+            line += ": " + p["description"]
+        return line
+
     count = 0
+    if main_pages:
+        out += ["## 主なページ", ""]
+        for p in sorted(main_pages, key=lambda p: p["rel"])[: per_section * 2]:
+            out.append(entry(p))
+            count += 1
+        out.append("")
+    order = [s for s in labels if s in sections] + sorted(s for s in sections if s not in labels)
     for seg in order:
         items = sorted(sections[seg], key=lambda p: (p["rel"].count("/"), p["rel"]))
         index = next((p for p in items if p["rel"] == seg + "/index.html"), None)
-        label = labels.get(seg) or (short_title(cfg, index["title"]) if index else (seg or "そのほかのページ"))
+        label = labels.get(seg) or (short_title(cfg, index["title"]).split("｜")[0] if index else seg)
         out += ["## " + label, ""]
         shown = items[:per_section]
         for p in shown:
             if count >= total_cap:
                 break
             count += 1
-            line = "- [%s](%s)" % (short_title(cfg, p["title"]).replace("[", "(").replace("]", ")"), p["url"])
-            if p["description"]:
-                line += ": " + p["description"]
-            out.append(line)
+            out.append(entry(p))
         if len(items) > len(shown):
             out.append("- ほか%dページ（全ページ一覧を参照）" % (len(items) - len(shown)))
         out.append("")
@@ -380,6 +406,8 @@ def patch_robots(text, sitemap=None):
         elif s and cur is not None and not re.match(r"(?i)(crawl-delay|content-signal)\s*:", s):
             in_rules = True
     star = groups.get("*", {"rules": []})["rules"]
+    if any(r.lower() == "disallow: /" for r in star):
+        return text, 0  # サイト全体を閉じている（確認用など）ときは何も足さない
     star = [r for r in star if r.lower() != "allow: /"]
     missing = [(b, d) for b, d in AI_SEARCH_BOTS if b.lower() not in groups]
     if not missing:
