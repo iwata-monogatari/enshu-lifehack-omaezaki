@@ -47,3 +47,15 @@ User-agent: Timpibot
 Disallow: /
 
 Sitemap: https://omaezaki.enshu-lifehack.com/sitemap.xml
+
+# --- AI検索クローラーを明示的に許可 ---
+# ChatGPT・Perplexity・Claude の検索と、利用者の質問に答えるための取得を許可する。
+# 専用のグループがあるクローラーは User-agent: * の指定を読まないため、同じ制限をここにも書く。
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
