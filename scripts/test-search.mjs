@@ -16,12 +16,12 @@ function main() {
 
   let failCount = 0;
   for (const testCase of cases) {
-    const results = searchTopics(items, testCase.query, { limit: TOP_N });
+    const results = searchTopics(items, testCase.query, { limit: testCase.top || TOP_N });
     const hrefs = results.map((r) => r.href);
     const ok = hrefs.some((h) => testCase.expectedHrefIncludesAny.includes(h));
     const status = ok ? 'PASS' : 'FAIL';
     if (!ok) failCount++;
-    console.log(`[${status}] "${testCase.query}" -> top${TOP_N}: ${hrefs.join(', ') || '(該当なし)'}`);
+    console.log(`[${status}] "${testCase.query}" -> top${testCase.top || TOP_N}: ${hrefs.join(', ') || '(該当なし)'}`);
     if (!ok) {
       console.log(`         期待: ${testCase.expectedHrefIncludesAny.join(' / ')}`);
     }

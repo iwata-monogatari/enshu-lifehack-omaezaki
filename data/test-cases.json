@@ -167,5 +167,131 @@
     "expectedHrefIncludesAny": [
       "/guide/care-supplies-hearing/"
     ]
+  },
+  {
+    "query": "ゴミ",
+    "expectedHrefIncludesAny": [
+      "/life/start-living/garbage-sorting-calendar/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "御前崎市 ゴミの日",
+    "expectedHrefIncludesAny": [
+      "/life/start-living/garbage-sorting-calendar/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "おんもび",
+    "expectedHrefIncludesAny": [
+      "/life/start-living/public-transit/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "ｵﾝﾓﾋﾞ",
+    "expectedHrefIncludesAny": [
+      "/life/start-living/public-transit/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "実家を売りたい",
+    "expectedHrefIncludesAny": [
+      "/life/housing/sell-house/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "ごみ 持ち込み",
+    "expectedHrefIncludesAny": [
+      "/life/start-living/bulky-garbage-dropoff/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "図書館 休み",
+    "expectedHrefIncludesAny": [
+      "/life/play-out/visit-library/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "あすぱる",
+    "expectedHrefIncludesAny": [
+      "/life/play-out/visit-library/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "暮らしカレンダー",
+    "expectedHrefIncludesAny": [
+      "/kurashi-calendar/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "今週末",
+    "expectedHrefIncludesAny": [
+      "/#weekend-events"
+    ],
+    "top": 1
+  },
+  {
+    "query": "実家カルテ",
+    "expectedHrefIncludesAny": [
+      "/#community-support"
+    ],
+    "top": 1
+  },
+  {
+    "query": "子供を預けたい",
+    "expectedHrefIncludesAny": [
+      "/guide/childcare-options/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "灯台 駐車場",
+    "expectedHrefIncludesAny": [
+      "/discover/cape-lighthouse/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "補聴器 助成",
+    "expectedHrefIncludesAny": [
+      "/guide/care-supplies-hearing/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "粗大ゴミ",
+    "expectedHrefIncludesAny": [
+      "/life/start-living/bulky-garbage-dropoff/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "なぶら市場",
+    "expectedHrefIncludesAny": [
+      "/discover/fish-and-local-food/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "休日当番医",
+    "expectedHrefIncludesAny": [
+      "/kurashi-calendar/"
+    ],
+    "top": 1
+  },
+  {
+    "query": "空き家 売却",
+    "expectedHrefIncludesAny": [
+      "/life/housing/sell-house/"
+    ],
+    "top": 1
   }
 ]

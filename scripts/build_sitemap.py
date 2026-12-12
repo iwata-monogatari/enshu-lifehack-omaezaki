@@ -17,8 +17,11 @@ def main():
     extra_file = ROOT / 'data/enrichment-pages.json'
     if extra_file.exists():
         urls += [t['href'] for t in json.loads(extra_file.read_text(encoding='utf-8'))]
+    urls.append('/kurashi-calendar/')
     urls = list(dict.fromkeys(urls))
     modified = {t['href']: t['content_updated_date'] for t in published if t.get('content_updated_date')}
+    for href, date in json.loads((ROOT / 'data/page-dates.json').read_text(encoding='utf-8')).items():
+        modified[href] = max(date, modified.get(href, ''))
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
@@ -26,9 +29,8 @@ def main():
         lines.append(f'<url><loc>{SITE}{u}</loc>{lastmod}</url>')
     lines.append('</urlset>')
     out = ROOT / 'sitemap.xml'
-    out.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    out.write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
     print(f'生成完了: {out}（{len(urls)}件）')
 
 if __name__ == '__main__':
     main()
-

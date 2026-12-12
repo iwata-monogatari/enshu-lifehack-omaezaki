@@ -11,5 +11,6 @@ for args in [
  [sys.executable,'-X','utf8','scripts/inject_photo_archive.py'],
  ['node','scripts/build-search-index.mjs'],
  [sys.executable,'-X','utf8','scripts/build_sitemap.py'],
+ [sys.executable,'-X','utf8','scripts/aiseo.py','all'],
 ]:
  subprocess.run(args,cwd=ROOT,check=True)

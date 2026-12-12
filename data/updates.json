@@ -1,7 +1,22 @@
 [
   {
-    "title": "来年度の学童申込みは2026年11月30日まで",
-    "summary": "2027年度分の一斉受付は11月30日まで。市役所こども未来課では受け付けていません。社協が指定する窓口の受付曜日と必要書類を確認してください。",
+    "title": "小学生のバス無料デーは12月12・13・19・20日",
+    "summary": "学校で配られたリーフレットを持参してください。オンモビのほか、相良御前崎線・相良浜岡線・菊川浜岡線・掛川大東浜岡線が対象です。",
+    "href": "https://www.city.omaezaki.shizuoka.jp/soshiki/kikakuseisaku/koutsu/koukyoukoutuu/10619.html",
+    "status": "御前崎市公式・2026年12月",
+    "home": true,
+    "sources": [
+      {
+        "url": "https://www.city.omaezaki.shizuoka.jp/soshiki/kikakuseisaku/koutsu/koukyoukoutuu/10619.html",
+        "label": "御前崎市の対象路線と利用条件"
+      }
+    ],
+    "date": "2026-12-12",
+    "end": "2026-12-20"
+  },
+  {
+    "title": "2027年度の学童の一斉受付（終了）",
+    "summary": "一斉受付は2026年11月30日に終了しました。これからの申込みは御前崎市社会福祉協議会へご確認ください。",
     "href": "/life/education/after-school-club/",
     "status": "申込期限",
     "home": true,
@@ -11,7 +26,7 @@
         "label": "社会福祉協議会の申込案内"
       }
     ],
-    "date": "2026-11-24",
+    "date": "2026-12-12",
     "end": "2026-11-30"
   },
   {
@@ -30,9 +45,9 @@
     "end": "2026-11-26"
   },
   {
-    "title": "年末年始のごみ収集・直接搬入を確認",
-    "summary": "集積所の回収日は地区別カレンダーへ。環境保全センターの直接搬入は12月29日〜1月3日休業です。",
-    "href": "/discover/seasons-and-events/#section-1",
+    "title": "年末年始のごみ収集と持ち込み",
+    "summary": "集積所の収集日は地区別に確認できます。環境保全センターへの持ち込みは年内12月28日まで、年始は1月4日からです。",
+    "href": "/kurashi-calendar/#kc-gomi",
     "status": "年末年始",
     "home": true,
     "sources": [
@@ -41,20 +56,24 @@
         "label": "御前崎市の地区別収集カレンダー"
       },
       {
-        "url": "https://www.city.omaezaki.shizuoka.jp/soshiki/shimin/gomi/bunbetsu/chokusetsu.html",
-        "label": "御前崎市の直接搬入案内"
+        "url": "https://www.city.omaezaki.shizuoka.jp/soshiki/shimin/gomi/bunbetsu/7705.html",
+        "label": "市の年末年始の収集日程と直接搬入"
       }
     ],
-    "date": "2026-11-24",
+    "date": "2026-12-12",
     "end": "2027-01-03"
   },
   {
     "title": "年末年始の図書館・プール・観光施設の休館",
     "summary": "図書館アスパルとぷるるは12月28日〜1月4日。浜岡原子力館となぶら館は12月29日〜1月3日。",
-    "href": "/discover/seasons-and-events/#section-1",
+    "href": "/discover/seasons-and-events/#section-2",
     "status": "年末年始",
     "home": true,
     "sources": [
+      {
+        "url": "https://library.maotv.ne.jp/info?pid=737",
+        "label": "アスパルの年末年始の案内"
+      },
       {
         "url": "https://www.city.omaezaki.shizuoka.jp/soshiki/shakaikyoiku/bunka/bunkashisetsu/tosyokan.html",
         "label": "図書館の休館日"
@@ -108,7 +127,7 @@
   {
     "title": "2026〜2027年 御前崎クエ料理",
     "summary": "2027年3月31日までの期間限定。数量に限りがあるため、取扱店に事前予約し、提供状況を確認してください。",
-    "href": "/discover/seasons-and-events/",
+    "href": "/discover/seasons-and-events/#section-5",
     "status": "開催日を確認",
     "home": false,
     "sources": [
@@ -152,8 +171,8 @@
   },
   {
     "title": "ユウユウシアター 秋・冬の上映",
-    "summary": "12月28日まで。11月はキャンドルマン13時30分、しまじろう10時30分・15時。12月は時刻が入れ替わります。休館日を除き、先着150名で整理券が必要です。",
-    "href": "/discover/seasons-and-events/",
+    "summary": "2026年12月28日まで、12月の上映はクリスマス作品が10時30分と15時、しまじろうが13時30分です。各回先着150人で、入場整理券が必要です。休館日を除きます。",
+    "href": "/discover/seasons-and-events/#section-1",
     "status": "上映予定",
     "home": false,
     "sources": [
@@ -162,13 +181,13 @@
         "label": "主催者・自治体の案内"
       }
     ],
-    "date": "2026-11-24",
+    "date": "2026-12-12",
     "end": "2026-12-28"
   },
   {
     "title": "おもいふかき遠州 ぐるっと！スタンプラリー2026",
     "summary": "2027年1月31日まで。御前崎市内の対象は道の駅・あらさわふる里公園・なぶら市場。対象施設と参加方法は公式案内を確認してください。",
-    "href": "/discover/seasons-and-events/",
+    "href": "/discover/seasons-and-events/#section-3",
     "status": "開催日を確認",
     "home": false,
     "sources": [
@@ -181,7 +200,7 @@
         "label": "主催者・自治体の案内"
       }
     ],
-    "date": "2026-11-21",
+    "date": "2026-12-12",
     "end": "2027-01-31"
   },
   {
@@ -201,7 +220,7 @@
   },
   {
     "title": "オンモビは市内全域で運行",
-    "summary": "市内全域で運行。12月29日〜1月3日は土日祝の運行時間（7〜20時）です。実際に乗れる時刻は予約時に確認してください。PayPayは11月1日から対応。",
+    "summary": "オンモビは市内全域で運行します。2026年12月29日から2027年1月3日までは土日祝日の運行予定です。乗りたい時間と停留所を予約時に確認してください。",
     "href": "/life/start-living/public-transit/",
     "status": "交通",
     "home": false,
@@ -211,8 +230,8 @@
         "label": "御前崎市の運行案内"
       }
     ],
-    "date": "2026-11-24",
-    "end": null
+    "date": "2026-12-12",
+    "end": "2027-01-03"
   },
   {
     "title": "水道の開始・中止はWEB停止中のため電話へ",

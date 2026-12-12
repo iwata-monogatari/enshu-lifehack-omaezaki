@@ -42,8 +42,8 @@
      },
      {
        "icon": "📅",
-       "title": "2026年11月19日〜26日は蔵書点検休館",
-       "body": "2026年11月19日（木）〜26日（木）は蔵書点検のため休館です。館内閲覧・貸出・窓口での返却・予約資料の受取りはできません。ブックポストでの返却は可能ですが、CD・DVDなどの視聴覚資料は対象外です。"
+       "title": "年末年始と1月の振替休館",
+       "body": "2026年12月28日（月）から2027年1月4日（月）まで休館し、1月5日（火）午前9時に開館します。1月11日（月・祝）は開館、翌12日（火）は振替休館です。休館中も入口左側のブックポストに本を返せます。CD・DVDと、それらが付いた本は開館時に窓口へお返しください。"
      }
    ],
    "qa": [
@@ -314,7 +314,7 @@
   },
   "action_grid": [
    {"label":"市民プールぷるる（御前崎市公式サイト）","href":"https://www.city.omaezaki.shizuoka.jp/soshiki/shokokanko/kankospot/pururu.html"},
-   {"label":"年末年始の施設休館・交通をまとめて確認","href":"/discover/seasons-and-events/#section-1"},
+   {"label":"年末年始の施設休館・交通をまとめて確認","href":"/discover/seasons-and-events/#section-2"},
    {"label":"マリンパーク御前崎","href":"https://www.city.omaezaki.shizuoka.jp/soshiki/shokokanko/kankospot/marine_park_omaezaki.html"},
    {"label":"B&G海洋センター","href":"https://www.city.omaezaki.shizuoka.jp/soshiki/somu/shisetsu/koen_sports/1515.html"},
    {"label":"すいすいパークぷるるへ電話","href":"tel:0537-63-0195"}

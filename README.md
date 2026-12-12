@@ -41,6 +41,7 @@ favicon.svg
 ```sh
 python scripts/build_all.py
 node scripts/test-search.mjs
+node scripts/test-portals.mjs
 node scripts/check-synonyms.mjs
 python scripts/inspect_all.py
 ```
@@ -55,3 +56,9 @@ python scripts/inspect_all.py
 ## トップの写真館・富士ヶ丘サービス相談案内（2026-11-19）
 
 `parts/community-links.html` がトップページの案内の原本です。`index.html` の `PART:community-links` マーカーへ同期してください。写真館は実在する市町だけに掲載し、他市町の館をその市町の写真館として表示しません。実家カルテと介護相談は市町別UTM・クリック計測付きです。行政案内・既存のガイド・各自治体公式へのリンクを保持してください。相談写真は運営会社の既存サイトに掲載された写真です。
+
+## トップと掲載期間（2026-12-12）
+
+トップの検索・主要手続きは `parts/home-start.html`、親と実家の案内は `parts/home-family.html` で編集します。13分野の見出しと項目名は `data/categories.json`、追加の検索語は `data/search-terms.json` が原本です。記事以外の更新日は `data/page-dates.json`、記事の確認範囲は各記事の台帳に記録します。
+
+期限付きの案内には `data/updates.json` の `end` に最終日を指定します。ビルド時と配信時の両方で、日本時間の翌日からトップから外し、更新一覧では過去の記録にまとめます。閲覧端末の補助処理も残しています。日付による整理は掲載情報の再確認を代行しません。再生成後は上記のテストでリンク・期限・検索結果を確認してください。

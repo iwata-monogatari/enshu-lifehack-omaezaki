@@ -1,52 +1,102 @@
-import { searchTopics } from '/assets/search-core.mjs';
+import { searchTopics } from './search-core.mjs?v=20261212';
 
-let indexPromise = null;
-function loadIndex() {
-  if (!indexPromise) {
-    indexPromise = fetch('/search-index.json').then((res) => res.json());
+const input = document.getElementById('site-search-input');
+const panel = document.getElementById('search-results');
+let pending;
+let revision = 0;
+
+function index() {
+  if (!pending) {
+    pending = fetch('/search-index.json?v=20261212').then(async response => {
+      if (!response.ok) throw new Error('index unavailable');
+      const rows = await response.json();
+      if (!Array.isArray(rows)) throw new Error('invalid index');
+      return rows;
+    }).catch(error => { pending = null; throw error; });
   }
-  return indexPromise;
+  return pending;
 }
 
-function escapeHtml(text) {
-  return text.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+function element(tag, label) {
+  const node = document.createElement(tag);
+  if (label) node.textContent = label;
+  return node;
 }
 
-async function runSearch(query) {
-  const resultsEl = document.getElementById('search-results');
-  if (!resultsEl) return;
-  const value = (query || '').trim();
-  if (!value) {
-    resultsEl.innerHTML = '';
+function hit(row) {
+  const li = element('li'), link = element('a');
+  link.className = 'search-hit';
+  link.href = row.href;
+  const icon = element('span', row.icon);
+  icon.className = 'result-ic';
+  icon.setAttribute('aria-hidden', 'true');
+  const text = element('span');
+  text.append(element('strong', row.label || row.title), element('span', row.category));
+  const arrow = element('span', '›');
+  arrow.setAttribute('aria-hidden', 'true');
+  link.append(icon, text, arrow);
+  li.append(link);
+  return li;
+}
+
+function alternatives(query, retry) {
+  const actions = element('div');
+  actions.className = 'search-help';
+  for (const [label, url] of [
+    ['分野の一覧へ', '#category-links'],
+    ['質問から探す', '/questions/?q=' + encodeURIComponent(query)],
+    ['施設から探す', '/places/?q=' + encodeURIComponent(query)]
+  ]) {
+    const a = element('a', label);
+    a.href = url;
+    actions.append(a);
+  }
+  if (retry) {
+    const button = element('button', '再読み込み');
+    button.onclick = () => run(true);
+    actions.append(button);
+  }
+  const reset = element('button', '検索をクリア');
+  reset.onclick = () => { input.value = ''; run(); input.focus(); };
+  actions.append(reset);
+  return actions;
+}
+
+async function run(submitted = false) {
+  const request = ++revision;
+  const q = input.value.trim().slice(0, 100);
+  if (!q) {
+    panel.replaceChildren();
+    if (submitted) input.focus();
     return;
   }
-  const items = await loadIndex();
-  const matched = searchTopics(items, value);
-  const safeQuery = escapeHtml(value);
-  resultsEl.innerHTML = matched.length
-    ? `<h2>「${safeQuery}」の候補</h2><ul>${matched
-        .map(
-          (page) =>
-            `<li><a class="search-hit" href="${page.href}"><span class="result-ic" aria-hidden="true">${page.icon}</span><span><strong>${page.title}</strong><span>${page.category}</span></span><span aria-hidden="true">›</span></a></li>`
-        )
-        .join('')}</ul>`
-    : `<h2>「${safeQuery}」の候補</h2><p class="mini">サイト内に一致する項目が見つかりませんでした。言葉を短くして検索してください。</p>`;
+  panel.replaceChildren(element('p', '検索しています…'));
+  try {
+    const items = await index();
+    if (request !== revision) return;
+    const results = searchTopics(items, q);
+    const title = element('h2', '「' + q + '」の検索結果');
+    const body = element(results.length ? 'ul' : 'p');
+    if (results.length) body.append(...results.map(hit));
+    else body.textContent = '該当する案内が見つかりません。短い言葉でもう一度お試しください。';
+    panel.replaceChildren(title, body, alternatives(q, false));
+  } catch {
+    if (request !== revision) return;
+    panel.replaceChildren(element('p', '検索を読み込めませんでした。下の一覧からも探せます。'), alternatives(q, true));
+  }
+  if (submitted) {
+    panel.focus({preventScroll:true});
+    panel.scrollIntoView({block:'nearest'});
+  }
 }
 
-window.iwataSiteSearch = function iwataSiteSearch(event) {
-  event.preventDefault();
-  const input = document.getElementById('site-search-input');
-  runSearch(input ? input.value : '');
-  return false;
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-  const input = document.getElementById('site-search-input');
-  const initial = new URLSearchParams(window.location.search).get('q') || '';
-  loadIndex();
-  if (input && initial) {
-    input.value = initial;
-    runSearch(initial);
-  }
-  input?.addEventListener('input', () => runSearch(input.value));
-});
+if (input && panel) {
+  input.form.addEventListener('submit', event => { event.preventDefault(); run(true); });
+  input.addEventListener('input', event => { if (!event.isComposing) run(); });
+  input.addEventListener('compositionend', () => run());
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.isComposing) { input.value = ''; run(); }
+  });
+  const initial = new URLSearchParams(location.search).get('q');
+  if (initial) { input.value = initial.slice(0, 100); run(!location.hash); }
+}

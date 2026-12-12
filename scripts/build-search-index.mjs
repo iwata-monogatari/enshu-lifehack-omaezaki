@@ -63,6 +63,23 @@ function main() {
     }
   }
 
+  const categories = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/categories.json'), 'utf8')).categories;
+  const labels = new Map(categories.flatMap(cat => cat.items.map(row => [new URL(row.url).pathname, row.label])));
+  const additions = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/search-terms.json'), 'utf8'));
+  for (const page of additions.pages) {
+    if (!fs.existsSync(pageFilePath(page.href.split('#')[0]))) throw new Error(page.href);
+    if (!searchIndex.some(entry => entry.href === page.href)) searchIndex.push(page);
+  }
+  for (const item of searchIndex) {
+    const label = labels.get(item.href);
+    if (label) item.label = label;
+    item.synonyms = [...new Set([...item.synonyms, ...(additions.aliases[item.href] || []), ...(label ? [label] : [])])];
+  }
+
+  // Prefer the general disposal guide over the guide limited to moving out.
+  const moving = searchIndex.findIndex(item => item.href === '/life/moving-out/bulk-garbage-cleaning/');
+  if (moving >= 0) searchIndex.push(...searchIndex.splice(moving, 1));
+
   const outPath = path.join(ROOT, 'search-index.json');
   const json = JSON.stringify(searchIndex);
   fs.writeFileSync(outPath, json);
@@ -79,4 +96,3 @@ function main() {
 }
 
 main();
-

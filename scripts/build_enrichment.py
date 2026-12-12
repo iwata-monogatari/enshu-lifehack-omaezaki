@@ -23,10 +23,17 @@ def page(href,title,lead,body,category='暮らしガイド',icon='📖',home=Fal
  meta={'href':href,'title':title,'lead':lead,'category':category,'icon':icon,'synonyms':[]}
  if href!='/':manifest.append(meta)
  classes='hub home enriched-home' if home else 'enriched-page'
+ home_style = (
+  '<link rel="stylesheet" href="/assets/home.css?v=20261212">'
+  f'<meta property="og:image" content="{SITE}/assets/omaezaki/lighthouse.webp">'
+  '<meta property="og:image:alt" content="夕暮れの御前埼灯台（御前崎市提供、CC BY 4.0）">'
+  '<meta property="og:locale" content="ja_JP">'
+ ) if home else ''
+ tools_script = '<script type="module" src="/assets/enrichment.js?v=20261212"></script>' if href.startswith(('/questions/', '/places/', '/checklists/')) else ''
  intro='' if home else f'<nav class="breadcrumb" aria-label="現在地"><a href="/">御前崎ライフハック</a> ／ {esc(category)}</nav><div class="page-intro"><p class="kicker">{esc(category)}</p><h1>{esc(title)}</h1><p class="lead">{esc(lead)}</p></div>'
  footer=marker('footer')
  # Footer source already contains the shared analytics tag. Do not add a second copy.
- return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | 御前崎ライフハック</title><meta name="description" content="{esc(lead)}"><link rel="canonical" href="{SITE}{href}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">{marker('head-css')}<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(lead)}"><meta property="og:url" content="{SITE}{href}"></head><body class="{classes}"><a class="skip-link" href="#main-content">本文へ進む</a>{marker('header')}{marker('disclaimer')}<main id="main-content"><div class="wrap">{intro}{body}</div></main><nav class="enrichment-footer-nav" aria-label="主な案内"><div class="wrap">{navlinks()}<a href="/about/">運営者・編集方針</a></div></nav>{footer}<script type="module" src="/assets/enrichment.js?v=20261121b"></script>{'<script type="module" src="/assets/search-app.js"></script>' if home else ''}</body></html>'''
+ return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | 御前崎ライフハック</title><meta name="description" content="{esc(lead)}"><link rel="canonical" href="{SITE}{href}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">{marker('head-css')}{home_style}<meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(lead)}"><meta property="og:url" content="{SITE}{href}"></head><body class="{classes}"><a class="skip-link" href="#main-content">本文へ進む</a>{marker('header')}{marker('disclaimer')}<main id="main-content"><div class="wrap">{intro}{body}</div></main><nav class="enrichment-footer-nav" aria-label="主な案内"><div class="wrap">{navlinks()}<a href="/about/">運営者・編集方針</a></div></nav>{footer}{tools_script}{'<script type="module" src="/assets/search-app.js?v=20261212"></script>' if home else ''}</body></html>'''
 def linklist(links):
  def item(link):
   tracked = f' data-track-click="{esc(link["track"])}"' if link.get('track') else ''
@@ -105,7 +112,29 @@ def update_html(update):
   f'<p>{esc(update["summary"])}</p>{sources}</article>'
  )
 
+def category_links(categories):
+ blocks = []
+ for cat in categories:
+  links = ''.join(
+   f'<li><a href="{esc(row["url"].removeprefix(SITE))}">{esc(row["label"])}</a></li>'
+   for row in cat["items"]
+  )
+  blocks.append(
+   f'<details class="category" data-id="{esc(cat["id"])}"><summary>'
+   f'<span class="topic-icon" aria-hidden="true">{esc(cat["emoji"])}</span>'
+   f'<span class="card-text"><span class="card-title">{esc(cat["title"])}</span>'
+   f'<span class="card-desc">{esc(cat["description"])}</span></span>'
+   '<span class="acc-arrow" aria-hidden="true"></span></summary>'
+   f'<ul class="subitems">{links}<li class="subitems-more">'
+   f'<a href="{esc(cat["url"].removeprefix(SITE))}">「{esc(cat["title"])}」の案内をまとめて見る</a></li></ul></details>'
+  )
+ return ('<section id="category-links"><h2>暮らしの場面・目的から選ぶ</h2>'
+         '<p class="lead">分野を開くと、手続きや相談先の一覧が表示されます。</p>'
+         '<div class="category-accordion">' + ''.join(blocks) + '</div></section>')
+
 def main():
+ categories = read('categories.json')['categories']
+ descriptions = {x['url'].removeprefix(SITE):x['description'] for x in categories}
  for g in GUIDES:guide(g)
  for c in CHECKLISTS:checklist(c)
  bycat=defaultdict(list)
@@ -113,7 +142,7 @@ def main():
  for path,category,title,lead in [('/guide/','暮らしガイド','御前崎の手続き・暮らしガイド','申請の前に知りたい条件、持ち物、相談先を、今の状況から選べます。'),('/discover/','御前崎を知る','御前崎を知る・出かける','海辺、食、歴史、公園。場所を並べるだけでなく、訪問前の確認と組み合わせ方まで案内します。')]:
   body='<div class="browse-grid">'+''.join(card(g['href'],g['title'],g['lead'],g.get('icon','📖'),image=g.get('image')) for g in bycat[category])+'</div>'
   if path=='/guide/':
-   body+='<h2>暮らしの場面からすべての案内を探す</h2><div class="browse-grid">'+''.join(card(t['href'],t['category'],t.get('title',''),t.get('icon','📖')) for t in LEDGER if t['href'].count('/')==3)+'</div>'
+   body+='<h2>暮らしの場面からすべての案内を探す</h2><div class="browse-grid">'+''.join(card(t['href'],t['category'],descriptions[t['href']],t.get('icon','📖')) for t in LEDGER if t['href'].count('/')==3)+'</div>'
   else:body+='<h2>場所を決めてから調べたいとき</h2>'+linklist([{'href':'/discover/outing-plans/','label':'目的別に、出かける場所を組み合わせる'},{'href':'/places/','label':'施設・公園・観光スポットを名称と分野で探す'},{'href':'/life/start-living/public-transit/','label':'オンモビ・路線バスの使い方を確認する'}])
   if path=='/discover/':body+=album_note()
   write(path,page(path,title,lead,body,category))
@@ -158,25 +187,9 @@ def main():
  write('/tools/',page('/tools/','暮らしを調べる便利ツール','検索とチェックリストで、必要な情報と次にすることを整理できます。',tools,'便利ツール','🧰'))
  about='<section class="guide-section"><h2>運営者</h2><p>御前崎ライフハックは、富士ヶ丘サービス株式会社（代表 大石浩之）が運営する非公式の情報案内サイトです。御前崎市の行政窓口ではありません。</p><p>運営会社の介護・住まいの相談案内は、制度の申請窓口と区別して表示しています。</p><h2>編集・更新の方針</h2><ul><li>市・県・国・施設運営者などの一次資料を優先し、出典と確認日を記載します。</li><li>制度の対象・料金・期限を、利用者が次の行動を選べる言葉に整理します。</li><li>古い公式ページと新しい案内が異なる場合は、相違点と確認先を示します。</li><li>確認日は、そのページで明示する確認範囲のものです。空き状況や個別の利用可否を保証するものではありません。</li><li>体験談や現地訪問を、実施記録なしに創作しません。写真の撮影・公開時期と現在の状況を区別します。</li></ul><h2>写真の出典</h2><p>地域写真は、御前崎市が静岡県オープンデータで公開した資料を、表示条件に従って縮小・形式変換して使用しています。</p>'+''.join(photo(x['slug']) for x in read('image-credits.json',[]))+'<h2>利用条件・訂正の連絡</h2>'+linklist([{'href':'/terms/','label':'利用条件・免責・お問い合わせの案内'},{'href':'https://www.fujigaoka-service.co.jp/','label':'運営会社：富士ヶ丘サービス'}])+'</section>'
  write('/about/',page('/about/','運営者・編集方針・写真の出典','公式情報と民間サービスを区別し、確認できた範囲と出典を明示して案内します。',about,'運営者・編集方針','📝'))
- # Keep the existing category accordion and business/photograph-gallery block intact.
- old=(ROOT/'index.html').read_text(encoding='utf-8')
- categories=re.search(r'<section id="category-links">.*?</section>',old,re.S)
- if not categories:raise ValueError('Existing category navigation not found')
  community=marker('community-links')
- hero=f'<section class="enrich-hero"><div class="hero-copy"><p class="kicker">海のまち、御前崎の暮らしとお出かけ</p><h1>御前崎を知る。<br><span>暮らしの疑問に、</span><span>答えを。</span></h1><p>市役所の手続きから、親の介護、子どもの預け先、週末のお出かけまで。知りたいことを、次の行動につながる案内にまとめました。</p><div class="hero-actions"><a href="/guide/">暮らしのガイドを探す</a><a class="secondary" href="/discover/">御前崎を知る</a></div></div><figure><img src="/assets/omaezaki/lighthouse.webp" alt="夕暮れに明かりがともる御前埼灯台" width="800" height="1200" fetchpriority="high"><figcaption>写真：御前崎市／CC BY 4.0・<a href="/about/">出典と加工内容</a></figcaption></figure></section>'
- urgent='<section class="urgent-strip"><h2>急いでいるとき</h2><div class="urgent-links"><a href="tel:119">緊急時は119番</a><a href="/life/emergency/emergency-medical/">救急相談・夜間診療</a><a href="/life/emergency/evacuation-hazard-map/">避難所・ハザード</a><a href="/life/emergency/road-river-info/">道路・河川情報</a></div><p>命に関わるときは119番。避難の必要があるときは、情報を探すより安全確保を優先してください。</p></section>'
- shortcuts=[
-  ('/life/start-living/garbage-sorting-calendar/','地区別ごみカレンダー'),
-  ('/life/start-living/bulky-garbage-dropoff/','粗大ごみの持ち込み'),
-  ('/life/start-living/public-transit/','オンモビの予約・運賃'),
-  ('/discover/tea-and-farm-products/','図書館アスパルの開館日'),
-  ('/life/family-grow/child-allowance/','児童手当の申請'),
-  ('/life/education/after-school-club/','学童の申込み'),
-  ('/life/start-living/moving-address-change/','引っ越しの住所変更'),
-  ('/life/start-living/water-start-stop-fees/','水道の開始・中止'),
- ]
- quick_links='<nav class="hero-actions" aria-label="暮らしの手続き・施設へ直接進む">'+''.join(f'<a href="{esc(href)}">{esc(label)}</a>' for href,label in shortcuts)+'</nav>'
- search='<section class="site-search" aria-labelledby="search-title"><label id="search-title" for="site-search-input">調べたいことは何ですか？</label><form class="search-row" role="search" action="/" method="get" onsubmit="return iwataSiteSearch(event)"><input type="search" id="site-search-input" name="q" placeholder="例：オンモビ、子どもを預けたい、補聴器、灯台"><button type="submit">探す</button></form><div id="search-results" class="search-results" aria-live="polite"></div>'+quick_links+'</section>'
+ start=marker('home-start')
+ family=marker('home-family')
  feature='<div class="section-heading"><h2>目的から探す</h2></div><div class="browse-grid">'+card('/discover/','遊び・食・景色を楽しむ','灯台、海辺、公園、食と買物。行く前に知りたいことを整理。',image='dunes')+card('/guide/care-consultation-route/','親・実家のことを考える','離れて暮らす家族の相談、介護の申請、住まいを確認。','🏡')+card('/life/living-soon/want-to-live/','御前崎で暮らす','移住の支援、交通、子育て。家族の生活に合わせて確かめる。',image='tea-fields')+'</div>'
  home_updates = [u for u in current_updates if u.get('home')]
  update_cards = ''.join(
@@ -187,14 +200,15 @@ def main():
  )
  latest = (
   '<div class="section-heading"><h2 id="current-info-title">いま確認したい情報</h2><a href="/updates/">確認した情報をすべて見る</a></div>'
-  '<div class="browse-grid two" id="home-updates">' + update_cards + '</div>' + EXPIRY_SCRIPT
+  '<div class="browse-grid" id="home-updates">' + update_cards + '</div>' + EXPIRY_SCRIPT
  )
- guidecards='<div class="section-heading"><h2>詳しく知ってから動きたい</h2><a href="/guide/">暮らしガイド一覧</a></div><div class="browse-grid">'+''.join(card(g['href'],g['title'],g['lead'],g.get('icon','📖')) for g in GUIDES if g.get('home'))+'</div>'
+ guidecards='<div class="section-heading"><h2>子育て・介護・証明書のガイド</h2><a href="/guide/">暮らしガイド一覧</a></div><div class="browse-grid">'+''.join(card(g['href'],g['title'],g['lead'],g.get('icon','📖')) for g in GUIDES if g.get('home'))+'</div>'
  utilities='<div class="section-heading"><h2>答えと次の行動を探す</h2></div>'+tools
  closing='<section class="sources-panel"><h2>情報の見方</h2><p>各案内に出典と確認範囲を記載しています。新しい条件や空き状況は、掲載した公式窓口でご確認ください。</p><p><a href="/about/">運営者・編集方針・写真の出典</a> ／ <a href="https://www.city.omaezaki.shizuoka.jp/">御前崎市公式サイト</a></p></section>'
- homebody=hero+urgent+search+feature+album_note()+'<section id="weekend-events" class="guide-section" data-weekend-events="omaezaki" aria-labelledby="weekend-events-title"><h2 id="weekend-events-title">今週末のイベント</h2><p data-weekend-status role="status">公式情報を確認しています。</p><noscript><p>最新の開催情報は下の一覧で確認できます。</p></noscript><ul data-weekend-list></ul><p><a href="https://enshu-lifehack.com/weekend-events/#omaezaki">御前崎の今週末のイベント一覧</a></p></section><script defer src="https://enshu-lifehack.com/weekend-events.js"></script>'+latest+guidecards+utilities+categories.group(0)+closing+community
+ weekend='<section id="weekend-events" class="guide-section" data-weekend-events="omaezaki" aria-labelledby="weekend-events-title"><h2 id="weekend-events-title">今週末のイベント</h2><p data-weekend-status role="status">開催場所・日時と当日の変更は、イベント一覧と主催者の発表をご確認ください。</p><noscript><p>最新の開催情報は下の一覧で確認できます。</p></noscript><ul data-weekend-list></ul><p><a href="https://enshu-lifehack.com/weekend-events/#omaezaki">御前崎の今週末のイベント一覧</a></p></section><script defer src="https://enshu-lifehack.com/weekend-events.js"></script>'
+ homebody=(start+latest+family+feature+weekend+part('photo-finder')+utilities
+           +category_links(categories)+guidecards+album_note()+closing+community)
  write('/',page('/','御前崎の暮らし・手続き・お出かけガイド','御前崎の手続き、子育て、介護、防災から海辺・食・観光まで。公式情報を整理し、検索とチェックリストで次の行動を案内します。',homebody,home=True))
  (ROOT/'data/enrichment-pages.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
  print(json.dumps({'extra_pages':len(manifest),'guides':len(GUIDES),'questions':len(questions),'places':len(places),'checklists':len(CHECKLISTS)},ensure_ascii=False))
 if __name__=='__main__':main()
-

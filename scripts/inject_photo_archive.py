@@ -88,7 +88,7 @@ def main():
             page = page[:position] + block + page[position:]
 
         if href == "/places/":
-            page = re.sub(r'(/assets/enrichment\.js\?v=)[\w-]+', r'\g<1>20261124-archive', page, count=1)
+            page = re.sub(r'(/assets/enrichment\.js\?v=)[\w-]+', r'\g<1>20261212', page, count=1)
         if page != original:
             output[file] = page
 
