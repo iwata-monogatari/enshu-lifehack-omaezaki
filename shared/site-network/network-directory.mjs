@@ -1,6 +1,6 @@
 // Public site navigation only. Never reads visitor data, credentials or private content.
 import snapshot from './network-snapshot.mjs';
-export const VERSION = '2026-12-11.2';
+export const VERSION = '2026-12-12.1';
 export const SOURCE = 'https://fujigaoka-analytics-worker.hiroyukio0122.workers.dev/api/site-directory';
 export const PATH = '/network-sites/';
 export const CSS_PATH = '/_network-directory.css';
@@ -40,12 +40,19 @@ export const CSS = `
 @media(max-width:800px){#atawi-network-directory .an-links{grid-template-columns:repeat(3,minmax(0,1fr))}#atawi-network-directory .an-core{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){#atawi-network-directory{padding:18px 16px}#atawi-network-directory .an-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:359px){#atawi-network-directory .an-links{grid-template-columns:1fr}}
+@media(max-width:560px){#atawi-network-directory .an-links.an-core{grid-template-columns:1fr}}
 @media print{#atawi-network-directory{display:none}}
 `;
 export function renderDirectory(directory = snapshot, {expanded = false, home = false} = {}) {
   validateDirectory(directory);
   const total = directory.groups.reduce((n,g)=>n+g.sites.length,0);
-  const list = group => `<ul class="an-links${group.key === 'core' ? ' an-core' : ''}">` + group.sites.map(site=>`<li><a href="${esc(site.url)}" data-network-site="${esc(site.id)}">${esc(site.name)}</a></li>`).join('') + '</ul>';
+  // Keep the existing directory order. Attribute only the family-home link.
+  function siteLink(site) {
+    if (site.id !== 'atawi-fudosan') return `<li><a href="${esc(site.url)}" data-network-site="${esc(site.id)}">${esc(site.name)}</a></li>`;
+    const href = 'https://fudosan.atawi.link/?utm_source=omaezaki-lifehack&utm_medium=referral&utm_campaign=jikka_karte&utm_content=' + (home ? 'directory' : 'footer');
+    return `<li><a href="${esc(href)}" data-network-site="atawi-fudosan" data-track-click="fudosan_transition"><span>御前崎の実家を売るか、残すか<br>無料の実家カルテを見る <small>（${esc(site.name)}）</small></span></a></li>`;
+  }
+  const list = group => `<ul class="an-links${group.key === 'core' ? ' an-core' : ''}">` + group.sites.map(siteLink).join('') + '</ul>';
   const core = directory.groups.filter(g=>g.key==='core').map(list).join('');
   const groups = directory.groups.filter(g=>g.key!=='core').map(g=>`<section aria-label="${esc(g.title)}"><h3>${esc(g.title)}</h3>${list(g)}</section>`).join('');
   return `<section id="atawi-network-directory" data-network-version="${VERSION}" aria-label="運営サイトの総合案内"><h2>運営サイト・ツール一覧</h2><p class="an-count">全${total}件のサイト・ツールを、同じ一覧から探せます。</p>${core}<details${expanded?' open':''}><summary>全サイト・ツールを見る（${total}件）</summary>${groups}</details><p><a class="an-index" href="${home?'/':PATH}">${home?'このサイトのトップへ戻る':'一覧を専用ページで開く'}</a></p></section>`;
@@ -97,6 +104,89 @@ function legacyFooterRewriter(rewriter, directory) {
   return rewriter;
 }
 
+// A single, dismissible hint on relevant public guides only. No visit data.
+function karteHint(path) {
+  if (!/^\/(?:life\/housing\/(?:clean-parents-house|sell-house|vacant-house)|guides\/(?:family-home|inheritance-first|after-facility|distant-home|selling-costs|choose-selling-agent))\/?(?:index\.html)?$/.test(path)) return '';
+  return `<script>
+(function(){
+  function setup(){
+    var key='jikka-hint-v1', root=document.getElementById('atawi-network-directory');
+    var link=root && root.querySelector('[data-network-site="atawi-fudosan"]');
+    if(!link || document.getElementById('jikka-hint') || window.top!==window.self) return;
+    try { if(sessionStorage.getItem(key)) return; } catch(e) { return; }
+    var box=document.createElement('aside'), a=document.createElement('a'), close=document.createElement('button');
+    box.id='jikka-hint';
+    box.setAttribute('aria-label','実家の相談');
+    box.style.cssText='display:none;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;background:#174b70;color:white;border-radius:8px;box-shadow:0 2px 8px #0002;align-items:center;font:500 14px/1.5 system-ui,sans-serif;max-width:calc(100vw - 24px)';
+    var url=new URL(link.href);
+    url.searchParams.set('utm_content','guide_hint');
+    a.href=url.href;
+    a.setAttribute('data-track-click','fudosan_transition');
+    a.textContent='無料の実家カルテを見る';
+    a.style.cssText='color:white;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:12px;font:inherit';
+    close.type='button'; close.textContent='×'; close.setAttribute('aria-label','この案内を閉じる');
+    close.style.cssText='margin:0;color:white;background:transparent;cursor:pointer;font:22px/1 system-ui;min-width:44px;min-height:44px;padding:0;border:0;border-left:1px solid #ffffff77';
+    box.append(a,close);
+    var controls=document.querySelectorAll('main button,form,footer,iframe,video,[class*="fixed"],[class*="sticky"],[class*="float"],[role="button"]');
+    root.before(box);
+    var shown=false, queued=false, stopped=false;
+    function stop(){
+      stopped=true; box.remove();
+      ['scroll','resize','focusin','focusout','keydown','beforeprint'].forEach(function(t){window.removeEventListener(t,update,true)});
+    }
+    close.onclick=stop;
+    function update(event){
+      if(event && (event.key==='Escape' && shown || event.type==='beforeprint')) return stop();
+      if(queued || stopped) return;
+      queued=true;
+      requestAnimationFrame(function(){
+        queued=false;
+        if(stopped) return;
+        var h=innerHeight, end=root.getBoundingClientRect().top+scrollY-h;
+        if(h<520 || innerWidth<320 || end<600 || scrollY<Math.max(400,end*.45) || scrollY>end-120 ||
+           document.querySelector('dialog[open],[aria-modal="true"],input:focus,select:focus,textarea:focus,[contenteditable]:focus')){
+          box.style.display='none'; return;
+        }
+        if(box.contains(document.activeElement)) return;
+        if(document.activeElement && document.activeElement!==document.body && document.activeElement.matches(':focus-visible')){
+          box.style.display='none'; return;
+        }
+        // Yield the corner to existing controls, fixed menus and form elements.
+        var blocked=false;
+        if(Array.from(document.querySelectorAll('main a[href^="https://fudosan.atawi.link/"]')).some(function(item){
+          var rect=item.getBoundingClientRect();return rect.height>0 && rect.top<h && rect.bottom>0;
+        })){ box.style.display='none';return; }
+        var corner=box.getBoundingClientRect();
+        var left=innerWidth-Math.max(275,corner.width+20), top=h-Math.max(100,corner.height+55);
+        for(var item of controls){
+          if(!item.isConnected) continue;
+          var rect=item.getBoundingClientRect();
+          if(rect.width && rect.height && rect.right>left && rect.left<innerWidth && rect.bottom>top && rect.top<h){blocked=true;break;}
+        }
+        if(!blocked) {
+          for(var x=innerWidth-25;x>left && !blocked;x-=55){
+            var el=document.elementsFromPoint(x,h-36).find(function(item){return !box.contains(item)});
+            while(el && el!==document.body && !blocked){
+              if(el.matches('a,button,summary,nav') || /^(sticky|fixed)$/.test(getComputedStyle(el).position)) blocked=true;
+              el=el.parentElement;
+            }
+          }
+        }
+        if(blocked){box.style.display='none';return;}
+        if(!shown){
+          try { if(sessionStorage.getItem(key)) return stop(); sessionStorage.setItem(key,'1'); } catch(e){return stop();}
+          shown=true;
+        }
+        box.style.display='flex';
+      });
+    }
+    ['scroll','resize','focusin','focusout','keydown','beforeprint'].forEach(function(t){window.addEventListener(t,update,{passive:true,capture:true})});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setup,{once:true}); else setup();
+})();
+</script>`;
+}
+
 export async function withNetwork(context, next) {
   const request = context.request;
   const path = new URL(request.url).pathname;
@@ -117,7 +207,7 @@ export async function withNetwork(context, next) {
       if (/^https:\/\/music\.atawi\.link\//.test(href)) el.setAttribute('href',href.replace('music.atawi.link','atawimusic.link'));
       if (/^https:\/\/banban\.atawi\.link\//.test(href)) el.setAttribute('href',href.replace('banban.atawi.link','bannan.atawi.link'));
     }})
-    .on('body',{element(el){el.onEndTag(tag=>{if(!present)tag.before(renderDirectory(directory),{html:true});});}})
+    .on('body',{element(el){el.onEndTag(tag=>{if(!present)tag.before(karteHint(path) + renderDirectory(directory),{html:true});});}})
     .transform(response);
   const headers = new Headers(result.headers);
   headers.delete('Content-Length');headers.delete('ETag');
