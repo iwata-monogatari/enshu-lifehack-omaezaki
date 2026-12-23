@@ -6280,7 +6280,9 @@
      "粗大ごみ 受付時間",
      "粗大ごみ 戸別回収",
      "ごみ 持ち込み 笠名",
-     "家具 処分"
+     "家具 処分",
+     "御前崎 ごみ 持ち込み 料金",
+     "御前崎 ごみ 持ち込み 年末年始"
    ],
    "tier": "common",
    "source_iwata": [
@@ -6316,6 +6318,16 @@
        "url": "https://www.city.omaezaki.shizuoka.jp/kurashi/kurashi_tetsuduki/gomi/gomi/shushubunbetsu/5726.html",
        "label": "民間業者の粗大ごみ有料戸別回収について(御前崎市公式)",
        "confidence": "high"
+     },
+     {
+       "url": "https://www.city.omaezaki.shizuoka.jp/kurashi/kurashi_tetsuduki/gomi/gomi/shushubunbetsu/8907.html",
+       "label": "2026年末・2027年始のごみの出し方（御前崎市、2026-11-25更新）",
+       "confidence": "high"
+     },
+     {
+       "url": "https://www.kankyo-hozen-center.jp/hozen-center.html",
+       "label": "受付日・搬入手数料（環境保全センター公式）",
+       "confidence": "high"
      }
    ],
    "facts": {
@@ -6330,9 +6342,9 @@
    "verified_date": "2026-07-04",
    "verified_by": "machine",
    "search_title": "御前崎市の粗大ごみ｜持ち込み場所・受付時間・戸別回収",
-   "search_description": "環境保全センター（牧之原市笠名）に粗大ごみを持ち込む受付日・時間と受付表を掲載。自分で運べないときは許可業者の有料戸別回収を確認できます。",
-   "content_updated_date": "2026-11-24",
-   "update_scope": "持ち込み受付・受付表・有料戸別回収"
+   "search_description": "御前崎市の粗大ごみを環境保全センター（牧之原市笠名）に持ち込む受付日・時間・料金、年末年始の案内と受付表を確認できます。運べないときの有料戸別回収も案内します。",
+   "content_updated_date": "2026-12-24",
+   "update_scope": "2026年末・2027年始の持込日、家庭系持込手数料・受付条件"
  },
  {
   "href": "/life/start-living/certificates/",
