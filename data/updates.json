@@ -60,6 +60,25 @@
     "end": "2026-11-26"
   },
   {
+    "title": "初日の出は6時52分ごろ、道の駅の初売りは1月3日",
+    "summary": "御前崎海岸の駐車場、灯台の参観時間、池宮神社の大祓式、店の年始営業をまとめました。",
+    "href": "/life/play-out/hatsumode-hatsuuri-2027/",
+    "status": "初日の出・初詣・初売り",
+    "home": true,
+    "sources": [
+      {
+        "url": "https://www.city.omaezaki.shizuoka.jp/kanko/watch_goaround/todai.html",
+        "label": "御前埼灯台（御前崎市）"
+      },
+      {
+        "url": "https://michinoeki-omaezaki.jp/",
+        "label": "道の駅 風のマルシェ御前崎"
+      }
+    ],
+    "date": "2026-12-23",
+    "end": "2027-01-11"
+  },
+  {
     "title": "年末年始のごみ収集と持ち込み",
     "summary": "集積所の収集日は地区別に確認できます。環境保全センターへの持ち込みは年内12月28日まで、年始は1月4日からです。",
     "href": "/kurashi-calendar/#kc-gomi",
