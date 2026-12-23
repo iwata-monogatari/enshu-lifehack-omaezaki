@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parent.parent
 def main():
  count=0
  for t in json.loads((ROOT/'data/topics_master.json').read_text(encoding='utf8')):
+  if t.get('render_mode') == 'manual':continue
   p=ROOT/t['href'].strip('/')/'index.html'
   if not p.exists():continue
   s=p.read_text(encoding='utf8')

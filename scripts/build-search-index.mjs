@@ -53,6 +53,7 @@ function main() {
         category: topic.category,
         synonyms: topic.synonyms || [],
         lead,
+        ...(topic.label ? { label: topic.label } : {}),
       };
     })
     .filter(Boolean);
