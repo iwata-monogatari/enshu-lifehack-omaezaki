@@ -426,44 +426,172 @@
   ]
  },
  {
-  "href": "/life/play-out/rent-public-facilities/",
-  "lead": "御前崎市の公共施設を借りるには、御前崎市公共施設予約システムでのオンライン予約か、各施設窓口での申請のいずれかの方法があります。地区センター・市民会館・スポーツ施設など施設ごとに手続きや料金が異なるため、利用条件を事前に確認しましょう。",
-  "note": "予約システムの利用にはxIDアプリ等での利用者登録が必要です。個人と団体で登録方法が異なるため、公式サイトの利用ガイドを確認してください。",
-  "real_cards": [
-   {"icon":"💻","title":"公共施設予約システムでオンライン予約","body":"24時間365日、空き状況の確認とオンライン予約ができます。クレジットカード決済に対応し、施設によってはスマートロックで窓口に行かずに鍵を受け取れます。"},
-   {"icon":"🪪","title":"利用にはxIDアプリでの登録が必要","body":"個人利用の場合はxIDアプリで、団体利用の場合は所定の方法で利用者登録を行います。登録方法の動画ガイドが公式サイトで公開されています。"},
-   {"icon":"🏢","title":"施設ごとに窓口申請も可能","body":"浜岡総合運動場（運動場野球場管理事務所）や地区センター等では、従来どおり窓口での申請も受け付けています。郵送・FAXでの申請は不可な施設もあるため注意しましょう。"},
-   {"icon":"💴","title":"料金は施設・時間帯・営利非営利で異なる","body":"午前・午後・夜間の時間区分や、市内・市外、営利・非営利の区分で料金が変わります。各施設の料金表PDFで確認しましょう。"}
-  ],
-  "qa": [
-   {"question":"施設を借りるにはどうすればいいですか。","answer":"<a href=\"https://omaezaki.comp-re.com/\" target=\"_blank\" rel=\"noopener\">御前崎市公共施設予約システム</a>でオンライン予約するか、各施設の窓口で申請してください。"},
-   {"question":"予約システムを使うには何が必要ですか。","answer":"個人利用の場合はxIDアプリでの利用者登録が必要です。団体利用の場合も別途登録手続きがあります。詳細は<a href=\"https://www.city.omaezaki.shizuoka.jp/soshiki/digital/joho_kojinjoho/10399.html\" target=\"_blank\" rel=\"noopener\">御前崎市公式ページ</a>でご確認ください。"},
-   {"question":"鍵はどうやって受け取りますか。","answer":"スマートロック対応施設では、予約後に発行される暗証番号をキーボックスに入力して鍵を取り出せます。対応していない施設は窓口での受け渡しになります。"},
-   {"question":"郵送やFAXで申請できますか。","answer":"施設によります。例えば浜岡総合運動場の借用申請は窓口のみで、郵送・FAXでの受付は行っていません。"},
-   {"question":"料金はどこで確認できますか。","answer":"各施設の公式ページに料金表（PDF）が掲載されています。時間帯・市内外・営利非営利の区分で異なるため確認してください。"},
-   {"question":"予約システムの操作で困ったら誰に相談すればいいですか。","answer":"御前崎市デジタル推進課（電話0537-85-1127、メールdigital@city.omaezaki.shizuoka.jp）にお問い合わせください。"}
-  ],
-  "tabs": [
-   {"id":"type-online","label":"オンラインで予約したい","heading":"公共施設予約システムを使いたい方","bullets":["24時間いつでも空き状況の確認・予約ができます","クレジットカードでのキャッシュレス決済に対応しています","事前にxIDアプリ等での利用者登録が必要です"],
-    "actions":[{"label":"公共施設予約システム","href":"https://omaezaki.comp-re.com/","source":"御前崎市公共施設予約システム"}]},
-   {"id":"type-window","label":"窓口で申請したい","heading":"直接窓口で手続きしたい方","bullets":["浜岡総合運動場は運動場野球場管理事務所窓口で申請します","地区センターは各センターの窓口（平日8時15分〜17時）で申請できます","郵送・FAXでの申請ができない施設もあります"],
-    "actions":[{"label":"地区センターページ","href":"https://www.city.omaezaki.shizuoka.jp/soshiki/kikakuseisaku/chiku_center/chiku_center.html","source":"御前崎市公式サイト"}]},
-   {"id":"type-fee","label":"料金を確認したい","heading":"利用にかかる費用を知りたい方","bullets":["時間帯（午前・午後・夜間）で料金が異なります","市内・市外、営利・非営利でも料金区分があります","各施設ページのPDF料金表で詳細を確認できます"],
-    "actions":[{"label":"体育施設一覧ページ","href":"https://www.city.omaezaki.shizuoka.jp/soshiki/shakaikyoiku/sports/sportsshisetsu/taiku.html","source":"御前崎市公式サイト"}]},
-   {"id":"type-support","label":"予約システムの使い方が分からない","heading":"操作や登録方法で困っている方","bullets":["利用者登録編・予約編の動画ガイドが用意されています","個人と団体で登録方法が異なります","不明点はデジタル推進課に電話で相談できます"],
-    "actions":[{"label":"デジタル推進課へ電話","href":"tel:0537-85-1127","source":"御前崎市デジタル推進課"}]}
-  ],
-  "steps": {
-   "today": ["借りたい施設と利用日時の候補を決める","公共施設予約システムで空き状況を確認する"],
-   "this_week": ["未登録の場合はxIDアプリ等で利用者登録を行う","料金表で費用を確認する"],
-   "outside": ["予約システムまたは窓口で正式に申し込む","当日の鍵の受け取り方法（スマートロック/窓口）を確認する"]
-  },
-  "action_grid": [
-   {"label":"公共施設予約システム","href":"https://omaezaki.comp-re.com/"},
-   {"label":"予約システムの案内（御前崎市公式サイト）","href":"https://www.city.omaezaki.shizuoka.jp/soshiki/digital/joho_kojinjoho/10399.html"},
-   {"label":"地区センター","href":"https://www.city.omaezaki.shizuoka.jp/soshiki/kikakuseisaku/chiku_center/chiku_center.html"},
-   {"label":"デジタル推進課へ電話","href":"tel:0537-85-1127"}
-  ]
+   "href": "/life/play-out/rent-public-facilities/",
+   "lead": "御前崎市の公共施設を借りるには、御前崎市公共施設予約システムでのオンライン予約か、各施設窓口での申請のいずれかの方法があります。地区センター・市民会館・スポーツ施設など施設ごとに手続きや料金が異なるため、利用条件を事前に確認しましょう。",
+   "note": "予約システムの利用にはxIDアプリ等での利用者登録が必要です。個人と団体で登録方法が異なるため、公式サイトの利用ガイドを確認してください。 2026年12月22日から2027年1月4日〜9日利用分のオンライン予約は受け付けていません。紙申請は施設の年末年始休館日を除き受付継続です。",
+   "real_cards": [
+     {
+       "icon": "💻",
+       "title": "公共施設予約システムでオンライン予約",
+       "body": "通常はオンラインで空き状況の確認・予約ができますが、予約休止期間や施設の利用条件にご注意ください。クレジットカード決済に対応し、施設によってはスマートロックで窓口に行かずに鍵を受け取れます。"
+     },
+     {
+       "icon": "🪪",
+       "title": "利用にはxIDアプリでの登録が必要",
+       "body": "個人利用の場合はxIDアプリで、団体利用の場合は所定の方法で利用者登録を行います。登録方法の動画ガイドが公式サイトで公開されています。"
+     },
+     {
+       "icon": "🏢",
+       "title": "施設ごとに窓口申請も可能",
+       "body": "浜岡総合運動場（運動場野球場管理事務所）や地区センター等では、従来どおり窓口での申請も受け付けています。郵送・FAXでの申請は不可な施設もあるため注意しましょう。"
+     },
+     {
+       "icon": "💴",
+       "title": "料金は施設・時間帯・営利非営利で異なる",
+       "body": "午前・午後・夜間の時間区分や、市内・市外、営利・非営利の区分で料金が変わります。各施設の料金表PDFで確認しましょう。"
+     }
+   ],
+   "qa": [
+     {
+       "question": "施設を借りるにはどうすればいいですか。",
+       "answer": "<a href=\"https://omaezaki.comp-re.com/\" target=\"_blank\" rel=\"noopener\">御前崎市公共施設予約システム</a>でオンライン予約するか、各施設の窓口で申請してください。"
+     },
+     {
+       "question": "予約システムを使うには何が必要ですか。",
+       "answer": "個人利用の場合はxIDアプリでの利用者登録が必要です。団体利用の場合も別途登録手続きがあります。詳細は<a href=\"https://www.city.omaezaki.shizuoka.jp/soshiki/digital/joho_kojinjoho/10399.html\" target=\"_blank\" rel=\"noopener\">御前崎市公式ページ</a>でご確認ください。"
+     },
+     {
+       "question": "鍵はどうやって受け取りますか。",
+       "answer": "スマートロック対応施設では、予約後に発行される暗証番号をキーボックスに入力して鍵を取り出せます。対応していない施設は窓口での受け渡しになります。"
+     },
+     {
+       "question": "郵送やFAXで申請できますか。",
+       "answer": "施設によります。例えば浜岡総合運動場の借用申請は窓口のみで、郵送・FAXでの受付は行っていません。"
+     },
+     {
+       "question": "料金はどこで確認できますか。",
+       "answer": "各施設の公式ページに料金表（PDF）が掲載されています。時間帯・市内外・営利非営利の区分で異なるため確認してください。"
+     },
+     {
+       "question": "予約システムの操作で困ったら誰に相談すればいいですか。",
+       "answer": "御前崎市デジタル推進課（電話0537-85-1127、メールdigital@city.omaezaki.shizuoka.jp）にお問い合わせください。"
+     },
+     {
+       "question": "年末年始、2027年1月4日〜9日の施設予約がネットでできないときはどうしますか。",
+       "answer": "御前崎市は2026年12月22日から、2027年1月4日〜9日利用分のオンライン予約を一時休止しています。紙申請は施設の休館日を除いて受け付けます。空き状況と受付可否を各施設へ確認してください。<a href=\"https://www.city.omaezaki.shizuoka.jp/soshiki/digital/joho_kojinjoho/11072.html\" target=\"_blank\" rel=\"noopener\">市公式の年末年始対応（12月18日更新）</a>。"
+     }
+   ],
+   "tabs": [
+     {
+       "id": "type-online",
+       "label": "オンラインで予約したい",
+       "heading": "公共施設予約システムを使いたい方",
+       "bullets": [
+         "通常はオンラインで空き状況の確認・予約ができます（年末年始などの休止は別）",
+         "クレジットカードでのキャッシュレス決済に対応しています",
+         "事前にxIDアプリ等での利用者登録が必要です"
+       ],
+       "actions": [
+         {
+           "label": "公共施設予約システム",
+           "href": "https://omaezaki.comp-re.com/",
+           "source": "御前崎市公共施設予約システム"
+         },
+         {
+           "label": "年末年始の予約休止案内",
+           "href": "https://www.city.omaezaki.shizuoka.jp/soshiki/digital/joho_kojinjoho/11072.html",
+           "source": "御前崎市公式サイト"
+         }
+       ]
+     },
+     {
+       "id": "type-window",
+       "label": "窓口で申請したい",
+       "heading": "直接窓口で手続きしたい方",
+       "bullets": [
+         "浜岡総合運動場は運動場野球場管理事務所窓口で申請します",
+         "地区センターは各センターの窓口（平日8時15分〜17時）で申請できます",
+         "郵送・FAXでの申請ができない施設もあります"
+       ],
+       "actions": [
+         {
+           "label": "地区センターページ",
+           "href": "https://www.city.omaezaki.shizuoka.jp/soshiki/kikakuseisaku/chiku_center/chiku_center.html",
+           "source": "御前崎市公式サイト"
+         }
+       ]
+     },
+     {
+       "id": "type-fee",
+       "label": "料金を確認したい",
+       "heading": "利用にかかる費用を知りたい方",
+       "bullets": [
+         "時間帯（午前・午後・夜間）で料金が異なります",
+         "市内・市外、営利・非営利でも料金区分があります",
+         "各施設ページのPDF料金表で詳細を確認できます"
+       ],
+       "actions": [
+         {
+           "label": "体育施設一覧ページ",
+           "href": "https://www.city.omaezaki.shizuoka.jp/soshiki/shakaikyoiku/sports/sportsshisetsu/taiku.html",
+           "source": "御前崎市公式サイト"
+         }
+       ]
+     },
+     {
+       "id": "type-support",
+       "label": "予約システムの使い方が分からない",
+       "heading": "操作や登録方法で困っている方",
+       "bullets": [
+         "利用者登録編・予約編の動画ガイドが用意されています",
+         "個人と団体で登録方法が異なります",
+         "不明点はデジタル推進課に電話で相談できます"
+       ],
+       "actions": [
+         {
+           "label": "デジタル推進課へ電話",
+           "href": "tel:0537-85-1127",
+           "source": "御前崎市デジタル推進課"
+         }
+       ]
+     }
+   ],
+   "steps": {
+     "today": [
+       "借りたい施設と利用日時の候補を決める",
+       "公共施設予約システムで空き状況を確認する"
+     ],
+     "this_week": [
+       "未登録の場合はxIDアプリ等で利用者登録を行う",
+       "料金表で費用を確認する"
+     ],
+     "outside": [
+       "予約システムまたは窓口で正式に申し込む",
+       "当日の鍵の受け取り方法（スマートロック/窓口）を確認する"
+     ]
+   },
+   "action_grid": [
+     {
+       "label": "公共施設予約システム",
+       "href": "https://omaezaki.comp-re.com/"
+     },
+     {
+       "label": "予約システムの案内（御前崎市公式サイト）",
+       "href": "https://www.city.omaezaki.shizuoka.jp/soshiki/digital/joho_kojinjoho/10399.html"
+     },
+     {
+       "label": "地区センター",
+       "href": "https://www.city.omaezaki.shizuoka.jp/soshiki/kikakuseisaku/chiku_center/chiku_center.html"
+     },
+     {
+       "label": "デジタル推進課へ電話",
+       "href": "tel:0537-85-1127"
+     },
+     {
+       "label": "2026年末・2027年始の予約休止案内",
+       "href": "https://www.city.omaezaki.shizuoka.jp/soshiki/digital/joho_kojinjoho/11072.html"
+     }
+   ]
  },
  {
   "href": "/life/play-out/parking-access/",

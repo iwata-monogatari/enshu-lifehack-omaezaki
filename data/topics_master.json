@@ -6010,61 +6010,72 @@
   "verified_by": "machine"
  },
  {
-  "href": "/life/play-out/rent-public-facilities/",
-  "icon": "🌳",
-  "title": "公共施設を借りる前に、予約方法と利用条件を確認する",
-  "category": "遊ぶ・使う・出かける",
-  "synonyms": [
-   "公共施設予約",
-   "施設を借りる"
-  ],
-  "tier": "common",
-  "source_iwata": [
-   {
-    "url": "https://www.city.iwata.shizuoka.jp/shisetsu_guide/index.html",
-    "label": "施設ガイド"
+   "href": "/life/play-out/rent-public-facilities/",
+   "icon": "🌳",
+   "title": "公共施設を借りる前に、予約方法と利用条件を確認する",
+   "category": "遊ぶ・使う・出かける",
+   "synonyms": [
+     "公共施設予約",
+     "施設を借りる",
+     "御前崎 公共施設予約 年末年始",
+     "御前崎 公共施設 ネット予約 1月4日"
+   ],
+   "tier": "common",
+   "source_iwata": [
+     {
+       "url": "https://www.city.iwata.shizuoka.jp/shisetsu_guide/index.html",
+       "label": "施設ガイド"
+     },
+     {
+       "url": "https://www.city.iwata.shizuoka.jp/shisetsu_guide/map/index.html",
+       "label": "地図から探す"
+     },
+     {
+       "url": "https://www.city.iwata.shizuoka.jp/shisetsu_guide/sporte_midokoro/index.html",
+       "label": "スポーツ・みどころ関連施設"
+     },
+     {
+       "url": "https://www.city.iwata.shizuoka.jp/shisetsu_guide/toshokan_bunka/index.html",
+       "label": "図書館・文化関連施設"
+     }
+   ],
+   "status": "machine-verified",
+   "sources_omaezaki": [
+     {
+       "url": "https://omaezaki.comp-re.com/",
+       "label": "御前崎市公共施設予約システム",
+       "confidence": "high"
+     },
+     {
+       "url": "https://www.city.omaezaki.shizuoka.jp/soshiki/digital/joho_kojinjoho/10399.html",
+       "label": "御前崎市公共施設予約システムの運用が始まります！",
+       "confidence": "high"
+     },
+     {
+       "url": "https://www.city.omaezaki.shizuoka.jp/soshiki/kikakuseisaku/chiku_center/chiku_center.html",
+       "label": "地区センター",
+       "confidence": "high"
+     },
+     {
+       "url": "https://www.city.omaezaki.shizuoka.jp/soshiki/digital/joho_kojinjoho/11072.html",
+       "label": "公共施設予約システムの年末年始対応（御前崎市、2026-12-18更新）",
+       "confidence": "high"
+     }
+   ],
+   "facts": {
+     "window": "デジタル推進課（予約システム）／各施設の管理事務所（窓口申請）",
+     "tel": "0537-85-1127（デジタル推進課）",
+     "system": "御前崎市公共施設予約システム（xIDアプリ等で利用者登録、スマートロック対応）",
+     "note": "施設により郵送・FAX不可（窓口のみ）の場合あり。例：浜岡総合運動場"
    },
-   {
-    "url": "https://www.city.iwata.shizuoka.jp/shisetsu_guide/map/index.html",
-    "label": "地図から探す"
-   },
-   {
-    "url": "https://www.city.iwata.shizuoka.jp/shisetsu_guide/sporte_midokoro/index.html",
-    "label": "スポーツ・みどころ関連施設"
-   },
-   {
-    "url": "https://www.city.iwata.shizuoka.jp/shisetsu_guide/toshokan_bunka/index.html",
-    "label": "図書館・文化関連施設"
-   }
-  ],
-  "status": "machine-verified",
-  "sources_omaezaki": [
-   {
-    "url": "https://omaezaki.comp-re.com/",
-    "label": "御前崎市公共施設予約システム",
-    "confidence": "high"
-   },
-   {
-    "url": "https://www.city.omaezaki.shizuoka.jp/soshiki/digital/joho_kojinjoho/10399.html",
-    "label": "御前崎市公共施設予約システムの運用が始まります！",
-    "confidence": "high"
-   },
-   {
-    "url": "https://www.city.omaezaki.shizuoka.jp/soshiki/kikakuseisaku/chiku_center/chiku_center.html",
-    "label": "地区センター",
-    "confidence": "high"
-   }
-  ],
-  "facts": {
-   "window": "デジタル推進課（予約システム）／各施設の管理事務所（窓口申請）",
-   "tel": "0537-85-1127（デジタル推進課）",
-   "system": "御前崎市公共施設予約システム（xIDアプリ等で利用者登録、スマートロック対応）",
-   "note": "施設により郵送・FAX不可（窓口のみ）の場合あり。例：浜岡総合運動場"
-  },
-  "ai_checked_date": "2026-07-04",
-  "ai_notes": "御前崎市公式サイトの公共施設予約システム案内ページをWebFetchで確認。27施設が対象で、xIDアプリでの利用者登録とスマートロックによる鍵の受け渡しに対応していることを確認済み。",
-  "verified_date": "2026-07-04",
-  "verified_by": "machine"
+   "ai_checked_date": "2026-07-04",
+   "ai_notes": "御前崎市公式サイトの公共施設予約システム案内ページをWebFetchで確認。27施設が対象で、xIDアプリでの利用者登録とスマートロックによる鍵の受け渡しに対応していることを確認済み。",
+   "verified_date": "2026-07-04",
+   "verified_by": "machine",
+   "search_title": "御前崎市の公共施設予約｜ネット予約・年末年始の利用方法",
+   "search_description": "御前崎市の地区センター・市民会館・スポーツ施設等の予約方法と利用条件を解説。2027年1月4日〜9日利用分のオンライン予約休止、紙申請と各施設への確認先を案内します。",
+   "content_updated_date": "2026-12-25",
+   "update_scope": "2027年1月4日〜9日利用分の予約休止・窓口受付"
  },
  {
   "href": "/life/play-out/sports-facilities/",
