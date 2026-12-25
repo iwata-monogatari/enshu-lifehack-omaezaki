@@ -8815,7 +8815,13 @@
   "title": "住民税の手続きは、納付方法（普通・特別）と申告を先に確認する",
   "category": "働く・暮らす",
   "synonyms": [
-   "住民税"
+   "住民税",
+   "住民税 申告",
+   "住民税 非課税",
+   "収入なし 申告",
+   "副業 20万円 住民税",
+   "市県民税 4期 納期",
+   "森林環境税"
   ],
   "tier": "common",
   "source_iwata": [
@@ -8847,6 +8853,21 @@
     "url": "https://www.city.omaezaki.shizuoka.jp/soshiki/zeimu/zeikin/shiminzei/tokubetsu.html",
     "label": "給与からの特別徴収(天引き)",
     "confidence": "high"
+   },
+   {
+    "url": "https://www.city.omaezaki.shizuoka.jp/kurashi/shinseisho/zeikin/jumin/7414.html",
+    "label": "市民税・県民税申告書と手引き",
+    "confidence": "high"
+   },
+   {
+    "url": "https://www.city.omaezaki.shizuoka.jp/soshiki/zeimu/zeikin/shiminzei/9823.html",
+    "label": "令和6年度住民税税制改正（森林環境税）",
+    "confidence": "high"
+   },
+   {
+    "url": "https://www.city.omaezaki.shizuoka.jp/material/files/group/1/2603-15.pdf#page=1",
+    "label": "令和8年度市税等納期一覧表",
+    "confidence": "high"
    }
   ],
   "facts": {
@@ -8856,7 +8877,11 @@
   "ai_checked_date": "2026-07-04",
   "ai_notes": "個人市民税ページをWebFetchで確認。均等割・所得割の仕組み、非課税基準（合計所得38万円以下等）、申告要否（原則3月15日まで）を反映。",
   "verified_date": "2026-07-04",
-  "verified_by": "machine"
+  "verified_by": "machine",
+  "search_title": "御前崎市の住民税｜申告が必要な人・非課税・普通徴収の納期",
+  "search_description": "御前崎市の住民税は誰が申告する？収入がない年、副業所得20万円以下、均等割・所得割の非課税条件、令和8年度第4期の納期限を、市公式資料で確認できます。",
+  "content_updated_date": "2026-12-26",
+  "update_scope": "申告要否（収入なし・副業）、非課税区分、森林環境税、令和8年度第4期納期限"
  },
  {
   "href": "/life/work-life/start-business/",
